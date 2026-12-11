@@ -37,6 +37,8 @@ Terminal=true
 Categories=Network;AudioVideo;
 DESK
 
+chmod -R a+rX "$APPDIR"
+
 gh release download continuous --repo AppImage/appimagetool --pattern 'appimagetool-x86_64.AppImage' --output appimagetool
 chmod +x appimagetool
 mkdir -p "$ROOT/dist"
