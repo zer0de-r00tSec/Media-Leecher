@@ -288,7 +288,8 @@ def helper_info():
 
     created, until = certs.ca_dates()
     return {"https_port": PORT, "fingerprint": certs.ca_fingerprint(), "version": updates.CURRENT,
-            "ca_created": created, "ca_until": until}
+            "ca_created": created, "ca_until": until,
+            "public_url": (config.SETTINGS.get("public_url") or "") if str(config.SETTINGS.get("public_url") or "").startswith("https://") else ""}
 
 
 @helper.api_route("/{rest:path}", methods=["GET", "POST"])
