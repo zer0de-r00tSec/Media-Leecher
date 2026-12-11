@@ -18,7 +18,8 @@
   <PostArgs/>
   <Requires>Nach dem Start ins Log schauen: dort stehen QR-Code und Zugangslink. Beim ersten Öffnen pro Gerät führt die Seite durch die Installation des Zertifikats.</Requires>
   <Config Name="Daten" Target="/data" Default="/mnt/user/appdata/media-leecher" Mode="rw" Description="Einstellungen und Zertifikat (bleiben bei Updates erhalten)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/media-leecher</Config>
-  <Config Name="Feste Adresse" Target="ML_ADDRESS" Default="" Mode="" Description="IP des Unraid-Servers (z. B. 192.168.0.7) für QR-Code und Zertifikat. Leer = automatisch." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Feste Adresse" Target="ML_ADDRESS" Default="" Mode="" Description="IP des Unraid-Servers (z. B. 192.168.0.7) für QR-Code und Zertifikat im Heimnetz. Leer = automatisch. Eine Domain hier wird geprüft: hat sie schon ein gültiges Zertifikat, gilt sie als öffentliche URL." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Öffentliche URL" Target="ML_PUBLIC_URL" Default="" Mode="" Description="Nur hinter einem Reverse-Proxy oder Tunnel mit gültigem Zertifikat (z. B. Pangolin): https://leech.example.org. Der Proxy leitet auf https://[IP]:8765 weiter. QR-Code zeigt dann genau diese Adresse ohne Port, auf den Geräten ist kein Zertifikat nötig." Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Port (HTTPS)" Target="ML_PORT" Default="8765" Mode="" Description="Port der App. Die Einrichtungsseite läuft auf Port minus 1 (8764)." Type="Variable" Display="advanced" Required="false" Mask="false">8765</Config>
   <Config Name="Zugriffsschlüssel" Target="ML_ACCESS_KEY" Default="" Mode="" Description="Leer = wird beim ersten Start erzeugt. Neuer Wert = alle Geräte müssen neu scannen." Type="Variable" Display="advanced" Required="false" Mask="true"/>
 </Container>

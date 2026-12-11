@@ -6,6 +6,7 @@ Zwei Ports:
 """
 import socket
 from pathlib import Path
+from urllib.parse import urlparse
 
 from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
@@ -153,12 +154,16 @@ def info(request: Request):
     from . import certs
 
     host = request.url.hostname
+    pub = config.SETTINGS.get("public_url") or ""
+    via_proxy = bool(pub) and host == urlparse(pub).hostname
     return {"version": updates.CURRENT, "repo_url": updates.REPO_URL, "profile_module": HAS_PROFILE,
             "ttl_minutes": config.TTL // 60, "debug": bool(config.SETTINGS.get("debug")),
             "ios_shortcut": config.SETTINGS.get("ios_shortcut") or config.DEFAULTS["ios_shortcut"],
             "update": {k: updates.STATE[k] for k in ("latest", "update_available", "checked", "tools", "how", "error")},
-            "ca_fingerprint": certs.ca_fingerprint(), "setup_url": f"http://{host}:{HELPER_PORT}/",
-            "share_base": f"https://{host}:{PORT}/share?url="}
+            "ca_fingerprint": certs.ca_fingerprint(),
+            # Hinter dem Proxy gibt es ein echtes Zertifikat: keine Einrichtungsseite, Teilen ueber die oeffentliche URL
+            "setup_url": None if via_proxy else f"http://{host}:{HELPER_PORT}/",
+            "share_base": f"{pub}/share?url=" if via_proxy else f"https://{host}:{PORT}/share?url="}
 
 
 @app.get("/api/services", dependencies=[Depends(config.require_key)])
@@ -372,6 +377,44 @@ def _box(lines: list[str], color: str, width: int, title: str = "") -> None:
     print(f"  {color}└{'─' * width}┘{r}")
 
 
+def _has_valid_tls(hostname: str, port: int = 443) -> bool:
+    """Hat die Adresse schon ein gueltiges, oeffentliches Zertifikat (z. B. von Pangolin, Traefik, Caddy)?"""
+    import ssl
+
+    try:
+        ctx = ssl.create_default_context()
+        with socket.create_connection((hostname, port), timeout=4) as sock:
+            with ctx.wrap_socket(sock, server_hostname=hostname):
+                return True
+    except Exception:
+        return False
+
+
+def detect_public_url() -> None:
+    """Feste Adresse/URL pruefen: Liegt dort schon gueltiges HTTPS (Reverse-Proxy), wird sie als
+    oeffentliche https-Adresse genutzt, ohne Port und ohne eigene CA auf den Geraeten."""
+    import ipaddress
+
+    pub = config.SETTINGS.get("public_url") or ""
+    addr = config.SETTINGS.get("address") or ""
+    if pub:
+        u = urlparse(pub)
+        if u.scheme == "http" and u.hostname and _has_valid_tls(u.hostname, 443):
+            config.SETTINGS["public_url"] = "https://" + pub.split("://", 1)[1]
+        return
+    if not addr or addr.endswith(".local") or addr == "localhost":
+        return
+    try:
+        ipaddress.ip_address(addr)
+        return  # IP: bleibt im Heimnetz-Modus
+    except ValueError:
+        pass
+    host = addr.split(":")[0]
+    if _has_valid_tls(host, 443):
+        config.SETTINGS["public_url"] = f"https://{host}"
+        config.SETTINGS["address"] = ""
+
+
 def banner(new_ca: bool, ips: list[str], cert_reason: str = "") -> None:
     from . import certs
 
@@ -384,8 +427,20 @@ def banner(new_ca: bool, ips: list[str], cert_reason: str = "") -> None:
     lans = [i for i in ips if certs.allowed(i)]
     fixed = (config.SETTINGS.get("address") or "").strip()
     hosts = ([fixed] if fixed else []) + [i for i in lans if i != fixed]
-    if hosts and config.SETTINGS["host"] not in ("127.0.0.1", "localhost"):
-        url = lambda h: f"http://{h}:{HELPER_PORT}/#key={key}"
+    pub = config.SETTINGS.get("public_url") or ""
+    url = lambda h: f"http://{h}:{HELPER_PORT}/#key={key}"
+    if pub:
+        # Hinter einem Reverse-Proxy: genau diese Adresse, ohne Port, direkt in die App
+        print(f"  {b}Am Handy:{r} QR-Code scannen (öffentliche Adresse)\n")
+        _qr(f"{pub}/?key={key}")
+        print(f"\n    {pink}•{r} {pub}/?key={key}  {d}(im QR-Code){r}")
+        if not pub.startswith("https://"):
+            print(f"    {warn}Hinweis:{r} Die öffentliche Adresse sollte mit https:// beginnen, sonst klappt die Anmeldung nicht.")
+        if hosts and config.SETTINGS["host"] not in ("127.0.0.1", "localhost"):
+            print(f"\n  {b}Im Heimnetz:{r}")
+            for h in hosts:
+                print(f"    {pink}•{r} {url(h)}")
+    elif hosts and config.SETTINGS["host"] not in ("127.0.0.1", "localhost"):
         print(f"  {b}Am Handy:{r} QR-Code scannen (gleiches WLAN)\n")
         _qr(url(hosts[0]))
         print(f"\n  {b}Adressen dieses Rechners:{r}")
@@ -394,10 +449,12 @@ def banner(new_ca: bool, ips: list[str], cert_reason: str = "") -> None:
     elif ips:
         print(f"  {warn}Hinweis:{r} Netzwerkadresse {ips[0]} liegt nicht im Heimnetz-Bereich, Handy-Zugriff nicht eingerichtet.")
     print(f"    {pink}•{r} http://localhost:{HELPER_PORT}/#key={key}  {d}(an diesem Rechner){r}\n")
+    if pub.startswith("https://"):
+        print(f"  {ok}✓{r} {pub} hat ein gültiges Zertifikat: Über diese Adresse muss auf den Geräten nichts installiert werden.\n")
     _box(["Die Seite führt dich durch die Installation des Zertifikats.",
           f"{b}Bitte nicht überspringen:{r} Ohne Zertifikat zeigt der Browser",
           "Warnungen, und „In Fotos sichern“ sowie „als App installieren“",
-          "funktionieren nicht."], warn, 66, "WICHTIG beim ersten Mal pro Gerät")
+          "funktionieren nicht."], warn, 66, "WICHTIG beim ersten Mal pro Gerät" + (" (nur Heimnetz)" if pub else ""))
     if new_ca:
         print(f"\n  {warn}Neue Zertifizierungsstelle erzeugt.{r} Auf Geräten mit einer älteren: altes Profil entfernen, neues installieren.")
     elif cert_reason and "noch keins" not in cert_reason:
@@ -415,6 +472,7 @@ def main():
     from . import certs
 
     host = config.SETTINGS["host"]
+    detect_public_url()
     ips = lan_ips()
     fixed = (config.SETTINGS.get("address") or "").strip()
     if fixed and fixed not in ips:

@@ -187,6 +187,7 @@ Beim ersten Start entstehen `settings.json` und `.browsers/` im Installationsord
 |---|---|---|
 | `host` | `0.0.0.0` | `127.0.0.1` = nur der Host selbst, ohne Handy |
 | `address` | leer | feste Adresse für QR-Code und Zertifikat (z. B. `192.168.0.7` oder `meinpc.local`), leer = automatisch. Fragt auch der Installer |
+| `public_url` | leer | öffentliche https-Adresse hinter Reverse-Proxy/Tunnel (z. B. `https://leech.example.org`), QR-Code ohne Port, kein Zertifikat auf den Geräten nötig |
 | `port` | `8765` | Port der App (HTTPS). Die Einrichtungsseite läuft auf `port − 1` |
 | `access_key` | zufällig | Zugriffsschlüssel, steckt im QR-Code. Neuer Wert = Geräte müssen neu scannen |
 | `temp_dir` | `/dev/shm` | temporärer Arbeitsordner (RAM) |

@@ -14,6 +14,8 @@ Terminal schließen.
 1. Reiter **Docker** → unten **Add Container**
 2. Bei **Template** → unter *User templates* **Media-Leecher** wählen
 3. **Feste Adresse:** die IP deines Unraid-Servers eintragen (steht oben links in der Unraid-Oberfläche, z. B. `192.168.0.7`)
+   **Öffentliche URL:** nur ausfüllen, wenn ein Reverse-Proxy/Tunnel mit gültigem Zertifikat davor hängt, z. B. `https://leech.example.org`.
+   Media-Leecher prüft beim Start selbst, ob dort ein gültiges Zertifikat liegt, und nimmt dann diese Adresse ohne Port.
 4. **Daten:** `/mnt/user/appdata/media-leecher` lassen
 5. **Apply** klicken. Das Image wird geladen (1–2 Minuten).
 

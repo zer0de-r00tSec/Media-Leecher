@@ -32,6 +32,9 @@ DEFAULTS = {
     # Optional: feste Adresse fuer QR-Code und Zertifikat (z. B. 192.168.0.7 oder hellb0x.local).
     # Leer = automatisch alle Adressen dieses Rechners. Spaeter auch fuer Docker/certbot.
     "address": "",
+    # Optional: oeffentliche HTTPS-Adresse hinter einem Reverse-Proxy/Tunnel (z. B. https://leech.example.org).
+    # Gesetzt = QR-Code zeigt diese Adresse ohne Port. Der Proxy leitet auf https://<host>:<port> weiter.
+    "public_url": "",
     # iCloud-Link zum fertigen iOS-Kurzbefehl "Media-Leecher" (fragt beim Hinzufuegen die Adresse ab).
     # Gesetzt = in der App ein Knopf "Kurzbefehl hinzufuegen" statt der Bauanleitung.
     "ios_shortcut": "https://www.icloud.com/shortcuts/b322c9ecc1b24b6fae10012b34f3c72e",
@@ -54,6 +57,24 @@ def load() -> dict:
 
 
 SETTINGS = load()
+
+
+def _normalize_addresses() -> None:
+    """Eine URL im Feld address (mit http:// oder https://) ist eine oeffentliche URL hinter einem Proxy."""
+    addr = str(SETTINGS.get("address") or "").strip()
+    pub = str(SETTINGS.get("public_url") or "").strip()
+    if "://" in addr:
+        pub = pub or addr
+        addr = ""
+    elif addr:
+        addr = addr.split("/")[0]  # "name.tld/" oder "name.tld/pfad" -> nur der Name
+    if pub and "://" not in pub:
+        pub = "https://" + pub
+    SETTINGS["address"] = addr
+    SETTINGS["public_url"] = pub.rstrip("/")
+
+
+_normalize_addresses()
 # Nur fuer Entwickler, nicht dokumentiert: MEDIA_LEECHER_DEBUG=1 zeigt Protokolle, Links und Dateinamen.
 SETTINGS["debug"] = os.environ.get("MEDIA_LEECHER_DEBUG", "") in ("1", "true", "yes")
 ACCESS_KEY: str = SETTINGS["access_key"]

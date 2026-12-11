@@ -10,6 +10,7 @@ services:
     shm_size: "2gb"          # Arbeitsordner im RAM
     environment:
       ML_ADDRESS: ""         # z. B. 192.168.0.7, leer = automatisch
+      ML_PUBLIC_URL: ""      # nur hinter Reverse-Proxy mit gueltigem Zertifikat, z. B. https://leech.example.org
     volumes:
       - media-leecher:/data
 volumes:
