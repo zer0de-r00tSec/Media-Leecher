@@ -49,7 +49,7 @@ Dort stehen QR-Code und alle Adressen → [[Erster Start|Erster-Start]].
 | Variable | Bedeutung |
 |---|---|
 | `ML_ADDRESS` | feste Adresse für QR-Code und Zertifikat (IP oder `name.local`), leer = automatisch |
-| `ML_PUBLIC_URL` | nur hinter einem Reverse-Proxy/Tunnel mit gültigem Zertifikat: öffentliche Adresse, z. B. `https://leech.example.org`. Der QR-Code zeigt sie ohne Port, auf den Geräten ist kein Zertifikat nötig. Der Proxy leitet auf `https://<server-ip>:8765` weiter (Zertifikatsprüfung zum Backend aus, da selbst signiert) |
+| `ML_PUBLIC_URL` | nur hinter einem Reverse-Proxy/Tunnel mit gültigem Zertifikat: öffentliche Adresse, z. B. `https://leech.example.org`. Der QR-Code zeigt sie ohne Port, auf den Geräten ist kein Zertifikat nötig. Ziel im Proxy: `http://<server-ip>:8764` (am einfachsten) oder `https://<server-ip>:8765` (dann Zertifikatsprüfung zum Backend aus) |
 | `ML_PORT` | Port der App (HTTPS), Standard 8765. Einrichtungsseite = Port − 1 |
 | `ML_ACCESS_KEY` | eigener Zugriffsschlüssel, leer = wird erzeugt |
 | `ML_TEMP_DIR` | Arbeitsordner, Standard `/dev/shm` (darum `shm_size: 2gb`) |

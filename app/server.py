@@ -297,6 +297,18 @@ def helper_other(rest: str):
     return RedirectResponse("/", status_code=303)
 
 
+async def helper_dispatch(scope, receive, send):
+    """Port der Einrichtungsseite. Kommt die Anfrage ueber die oeffentliche Adresse (Reverse-Proxy, z. B. Pangolin
+    mit Ziel http://<host>:8764), wird direkt die App ausgeliefert, sonst die Einrichtungsseite."""
+    pub = config.SETTINGS.get("public_url") or ""
+    if pub and scope.get("type") in ("http", "websocket"):
+        hdr = dict(scope.get("headers") or [])
+        host = (hdr.get(b"x-forwarded-host") or hdr.get(b"host") or b"").decode("latin-1").split(",")[0].strip()
+        if host.rsplit(":", 1)[0].lower() == (urlparse(pub).hostname or "").lower():
+            return await app(scope, receive, send)
+    return await helper(scope, receive, send)
+
+
 # ---------------- Start ----------------
 VIRTUAL = ("lo", "docker", "surfshark", "nordlynx", "proton", "mullvad", "nekoray", "outline", "br-", "veth", "virbr", "tun", "tap", "wg", "tailscale", "zt", "vboxnet", "vmnet", "lxc", "cni", "flannel", "ppp")
 
@@ -505,7 +517,7 @@ def main():
 
     main_srv = uvicorn.Server(uvicorn.Config(app, host=host, port=PORT, log_level="warning", access_log=False,
                                              ssl_certfile=str(certs.SRV_CRT), ssl_keyfile=str(certs.SRV_KEY)))
-    help_srv = uvicorn.Server(uvicorn.Config(helper, host=host, port=HELPER_PORT, log_level="warning", access_log=False))
+    help_srv = uvicorn.Server(uvicorn.Config(helper_dispatch, host=host, port=HELPER_PORT, log_level="warning", access_log=False))
 
     async def run_both():
         await asyncio.gather(main_srv.serve(), help_srv.serve(), _warm())

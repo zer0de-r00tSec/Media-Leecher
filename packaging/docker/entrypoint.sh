@@ -4,7 +4,8 @@
 #   /data/config/        Zertifikat (CA), bleibt bei Updates gleich
 # Umgebungsvariablen (optional, ueberschreiben settings.json):
 #   ML_ADDRESS     feste Adresse fuer QR-Code und Zertifikat (IP oder name.local)
-#   ML_PUBLIC_URL  oeffentliche https-Adresse hinter Reverse-Proxy/Tunnel (z. B. https://leech.example.org)
+#   ML_PUBLIC_URL  oeffentliche https-Adresse hinter Reverse-Proxy/Tunnel (z. B. https://leech.example.org),
+#                  Proxy-Ziel http://<host>:8764 oder https://<host>:8765
 #   ML_PORT        Port der App (HTTPS), Einrichtungsseite = ML_PORT - 1. Standard 8765
 #   ML_ACCESS_KEY  eigener Zugriffsschluessel
 #   ML_TEMP_DIR    Arbeitsordner, Standard /dev/shm (dann --shm-size=2g setzen)

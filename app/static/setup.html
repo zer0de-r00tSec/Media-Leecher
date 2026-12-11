@@ -167,7 +167,9 @@ $("#skip").onclick = (e) => { e.preventDefault(); location.href = appUrl(); };
 
 fetch("/info").then((r) => r.json()).then((i) => {
   // Oeffentliche https-Adresse mit gueltigem Zertifikat (Reverse-Proxy): keine CA noetig, direkt in die App
-  if (i.public_url && (location.protocol === "https:" || location.hostname === new URL(i.public_url).hostname)) {
+  // Nie auf sich selbst weiterleiten und hoechstens einmal pro Sitzung (Schutz vor Endlosschleifen)
+  if (i.public_url && location.protocol === "https:" && location.origin !== new URL(i.public_url).origin && !sessionStorage.getItem("ml-pub-redirect")) {
+    sessionStorage.setItem("ml-pub-redirect", "1");
     location.replace(i.public_url + "/" + (key ? `?key=${encodeURIComponent(key)}` : ""));
     return;
   }
