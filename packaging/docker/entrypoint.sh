@@ -9,6 +9,7 @@
 #   ML_ACCESS_KEY  eigener Zugriffsschluessel
 #   ML_TEMP_DIR    Arbeitsordner, Standard /dev/shm (dann --shm-size=2g setzen)
 set -e
+echo "Media-Leecher $(cat /app/VERSION 2>/dev/null) startet …"
 mkdir -p /data/config
 ln -sf /data/settings.json /app/settings.json
 python - <<'PY'
@@ -26,4 +27,5 @@ open(p, "w").write(json.dumps(d, indent=2, ensure_ascii=False))
 os.chmod(p, 0o600)
 PY
 cd /app
-exec python -m app.server "$@"
+echo "Einstellungen: /data/settings.json · Zertifikat: /data/config/media-leecher/certs"
+exec python -u -m app.server "$@"
