@@ -23,6 +23,8 @@ tar -C "$ROOT" --exclude=.git --exclude=.github --exclude=build --exclude=packag
 
 # Eigener Starter, Desktop-Datei und Symbol statt derer von Python
 rm -f "$APPDIR"/*.desktop "$APPDIR"/*.png "$APPDIR"/.DirIcon "$APPDIR"/usr/share/applications/*.desktop 2>/dev/null || true
+# AppRun der Python-AppImage ist ein Symlink auf python: erst entfernen, sonst wird python ueberschrieben
+rm -f "$APPDIR/AppRun"
 cp "$ROOT/packaging/appimage/AppRun" "$APPDIR/AppRun" && chmod +x "$APPDIR/AppRun"
 cp "$ROOT/app/static/icon-512.png" "$APPDIR/media-leecher.png"
 cp "$ROOT/app/static/icon-512.png" "$APPDIR/.DirIcon"

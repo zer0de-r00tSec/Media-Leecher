@@ -1,25 +1,19 @@
 <div align="center">
 
-<img src="app/static/icon-192.png" width="96" alt="">
+<img src="docs/banner.svg" width="820" alt="Media-Leecher">
 
-```
- __  __          _ _             _                   _
-|  \/  | ___  __| (_) __ _      | |    ___  ___  ___| |__   ___ _ __
-| |\/| |/ _ \/ _` | |/ _` |_____| |   / _ \/ _ \/ __| '_ \ / _ \ '__|
-| |  | |  __/ (_| | | (_| |_____| |__|  __/  __/ (__| | | |  __/ |
-|_|  |_|\___|\__,_|_|\__,_|     |_____\___|\___|\___|_| |_|\___|_|
-```
 
-# Media-Leecher
-
-**Link einfügen, Medien aufs Handy holen.**
+**Link einfügen, Medien aufs Gerät holen.**
 Bilder, Videos, Reels und ganze Profile von Instagram, Facebook, X und vielen anderen Seiten,
-über eine kleine Web-App, die auf deinem eigenen Rechner läuft.
+über eine kleine Web-App, die auf deinem eigenen Gerät läuft: PC, Laptop, Server, NAS, egal.
 
 ![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-green)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)
-![Version](https://img.shields.io/github/v/tag/zer0de-r00tSec/Media-Leecher?label=Version&color=purple)
-![Linux](https://img.shields.io/badge/Linux-Mint%20%7C%20Ubuntu%20%7C%20Debian-orange)
+![Version](https://img.shields.io/github/v/release/zer0de-r00tSec/Media-Leecher?label=Version&color=purple)
+![Linux](https://img.shields.io/badge/Linux-✓-orange?logo=linux&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-✓-0078D6?logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-✓-999999?logo=apple&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-✓-2496ED?logo=docker&logoColor=white)
 
 </div>
 
@@ -35,16 +29,16 @@ Bilder, Videos, Reels und ganze Profile von Instagram, Facebook, X und vielen an
 
 - 📎 **Einzelne Beiträge:** Link einfügen, der Dienst wird automatisch erkannt. Vorschau mit Bild, Titel und Konto.
 - 🎵 **Bild + Ton oder nur Ton:** Bei Videos wahlweise das ganze Video (Standard) oder nur den Ton als MP3.
-- 👤 **Ganze Profile:** alle Medien eines Kontos als ZIP-Album, mit Pausen gegen Sperren, „Nur Neues“ und Fortsetzen. Der PC lädt weiter, auch wenn du das Handy sperrst.
-- 📱 **Handy-tauglich:** Rechner starten, QR-Code scannen, am Handy im WLAN bedienen und direkt in Galerie oder Downloads speichern.
+- 👤 **Ganze Profile:** alle Medien eines Kontos als ZIP-Album, mit Pausen gegen Sperren, „Nur Neues“ und Fortsetzen. Der Host lädt weiter, auch wenn du das Handy sperrst.
+- 📱 **Handy-tauglich:** App starten, QR-Code scannen, am Handy im WLAN bedienen und direkt in Galerie oder Downloads speichern.
 - 🔐 **Login direkt in der App:** Die echte Login-Seite des Dienstes öffnet sich auf dem Gerät, das du gerade nutzt, auch mit 2-Faktor.
   Danach behält dein Gerät nur die Login-Cookies, das Passwort wird nirgends gespeichert. Wiederkehrer werden erkannt.
 - 📤 **Teilen an Media-Leecher:** Links direkt aus Instagram & Co. teilen (Android als installierte App, iPhone per Kurzbefehl).
 - 🔒 **Alles verschlüsselt:** HTTPS auch im Heimnetz, mit einem eigenen Zertifikat, das beim ersten Start erzeugt wird.
 - 🧭 **Einrichtungsassistent:** Führt beim ersten Öffnen kurz durch: welche Dienste, Login jetzt oder später.
 - 🔄 **Bleibt aktuell:** yt-dlp und gallery-dl aktualisieren sich beim Start und täglich, neue App-Versionen werden angezeigt.
-- 🧳 **Der PC ist nur Durchreiche:** Logins, Verlauf und Dateien bleiben bei dir im Browser bzw. am Handy.
-  Daten verweilen auf dem Host nur im RAM, Aufenthalt max. 30 Minuten (ganze Profile max. 2 Stunden, ab 2 GB auf der Platte unter `/tmp`). Browser und Daten auf dem Rechner werden nie ausgelesen.
+- 🧳 **Der Host ist nur Durchreiche:** Logins, Verlauf und Dateien bleiben bei dir im Browser bzw. am Handy.
+  Daten verweilen auf dem Host nur im RAM, Aufenthalt max. 30 Minuten (ganze Profile max. 2 Stunden, ab 2 GB auf der Platte unter `/tmp`). Browser und Daten auf dem Host werden nie ausgelesen.
 
 ### 🌍 Nicht nur Instagram
 
@@ -64,7 +58,21 @@ Was die Plattformen selbst ausliefern (z. B. Werbung in Instagram oder X), bleib
 
 ---
 
-## 🚀 Installation (Linux Mint, Ubuntu, Debian)
+## 🚀 Installation
+
+> [!TIP]
+> **Schritt-für-Schritt-Anleitungen für jede Plattform stehen im [Wiki](https://github.com/zer0de-r00tSec/Media-Leecher/wiki)**, so ausführlich, dass es wirklich jeder schafft.
+
+| Plattform | Kurz | Anleitung |
+|---|---|---|
+| 🐧 **Linux** (Mint, Ubuntu, Debian) | `git clone` + `./install.sh` | [Wiki: Linux](https://github.com/zer0de-r00tSec/Media-Leecher/wiki/Installation-Linux) |
+| 📦 **Linux AppImage** | Datei laden, ausführbar machen, starten | [Wiki: AppImage](https://github.com/zer0de-r00tSec/Media-Leecher/wiki/Installation-AppImage) |
+| 🪟 **Windows** 10/11 | Setup-.exe aus den [Releases](https://github.com/zer0de-r00tSec/Media-Leecher/releases/latest) | [Wiki: Windows](https://github.com/zer0de-r00tSec/Media-Leecher/wiki/Installation-Windows) |
+| 🍎 **macOS** | Homebrew + Quellcode, oder Docker | [Wiki: macOS](https://github.com/zer0de-r00tSec/Media-Leecher/wiki/Installation-macOS) |
+| 🐳 **Docker** | `docker compose up -d` | [Wiki: Docker](https://github.com/zer0de-r00tSec/Media-Leecher/wiki/Installation-Docker) |
+| 🟧 **Unraid** | Template aus `packaging/unraid` | [Wiki: Unraid](https://github.com/zer0de-r00tSec/Media-Leecher/wiki/Installation-Unraid) |
+
+### Schnellstart Linux
 
 ```bash
 git clone https://github.com/zer0de-r00tSec/Media-Leecher.git
@@ -79,7 +87,7 @@ Der Installer
 3. richtet eine eigene Python-Umgebung ein (dein System-Python bleibt unberührt, auch ein global gesetztes `PYTHONPATH` stört nicht),
 4. lädt den Chromium für das Login-Fenster (einmalig ca. 150 MB) und bietet bei Bedarf fehlende Systembibliotheken an,
 5. legt den Befehl `media-leecher` und einen Eintrag im Startmenü an,
-6. fragt optional nach einer festen Adresse (IP oder Rechnername) für QR-Code und Zertifikat,
+6. fragt optional nach einer festen Adresse (IP oder Name) für QR-Code und Zertifikat,
 7. fragt, ob die Ports **8764 und 8765** in der Firewall (`ufw`) freigegeben werden sollen, damit das Handy zugreifen kann.
 
 Nicht mit `sudo` starten, der Installer fragt selbst, wenn er Rechte braucht.
@@ -103,14 +111,14 @@ Beim ersten Start wird die Python-Umgebung im Ordner `.venv` eingerichtet (1 bis
 ## 📱 Benutzung
 
 1. `media-leecher` im Terminal starten (oder **Media Leecher** im Startmenü).
-2. Im Terminal erscheinen ein Link für den Rechner und ein **QR-Code fürs Handy** (gleiches WLAN).
+2. Im Terminal erscheinen ein Link für den Host selbst und ein **QR-Code fürs Handy** (gleiches WLAN).
 3. **Beim ersten Mal pro Gerät:** Die Seite führt durch die Installation des Zertifikats (siehe unten).
 4. Der Einrichtungsassistent fragt, welche Dienste du nutzt. Login geht sofort oder später.
 5. Link einfügen, Vorschau ansehen, „Bild + Ton“ oder „Nur Ton“, laden, aufs Gerät speichern.
 6. Beenden mit **Strg+C**. Die App läuft nur, solange das Terminal offen ist.
 
 **Ganzes Profil:** Tab „Profil“, Link einfügen, auswählen was (Beiträge, Reels, Stories …), Albumname wählen, „Profil laden“.
-Am Ende gibt es eine **ZIP mit einem Album-Ordner** (am Rechner entpacken, auf Android in „Dateien“ entpacken, dann zeigt die
+Am Ende gibt es eine **ZIP mit einem Album-Ordner** (am PC entpacken, auf Android in „Dateien“ entpacken, dann zeigt die
 Galerie das Album) oder „In Fotos sichern“ am Handy. Details: [LIESMICH-Profile.md](profile_downloader/LIESMICH-Profile.md).
 
 ### 🔒 Zertifikat (einmal pro Gerät)
@@ -132,7 +140,7 @@ Fehlt für einen Link der Login, weist die App darauf hin.
 Unter **„Konten“** beim Dienst auf **Login** tippen. Es öffnet sich ein **Login-Fenster mit der echten Login-Seite**
 des Dienstes, direkt auf dem Gerät, das du gerade nutzt (Handy oder PC). Du tippst wie gewohnt, auch 2-Faktor-Codes.
 
-Dahinter läuft auf dem Rechner ein **Wegwerf-Browser im RAM**. Sobald du eingeloggt bist, gehen nur die Login-Cookies
+Dahinter läuft auf dem Host ein **Wegwerf-Browser im RAM**. Sobald du eingeloggt bist, gehen nur die Login-Cookies
 an dein Gerät, und der Browser wird samt Profil gelöscht. Dein Passwort wird nirgends gespeichert.
 
 - **Wiederkehrer:** Ein gültiger Login wird einfach benutzt. Ist er abgelaufen, öffnet sich beim nächsten Link das Login-Fenster.
@@ -144,7 +152,7 @@ an dein Gerät, und der Browser wird samt Profil gelöscht. Dein Passwort wird n
 
 Unter „Konten“ steht jeder Dienst mit Knöpfen: eingeloggt **Logout** und **Cache leeren**, nicht eingeloggt **Daten löschen**.
 Abgelaufene Logins werden automatisch entfernt. Die Logins bleiben im Browser des Geräts, mit dem du die App bedienst,
-und gehen nur für den jeweiligen Download verschlüsselt an den Rechner. Jedes Gerät hat seinen eigenen Login.
+und gehen nur für den jeweiligen Download verschlüsselt an den Host. Jedes Gerät hat seinen eigenen Login.
 
 > [!WARNING]
 > Login-Cookies sind so viel wert wie dein Passwort. Gib sie nicht weiter und benutze die App nur im eigenen Netz.
@@ -155,7 +163,7 @@ und gehen nur für den jeweiligen Download verschlüsselt an den Rechner. Jedes 
 - **Logins** liegen pro Browser. Wer deinen Link nutzt, ist nicht automatisch mit deinen Konten eingeloggt.
 - **Aufträge, Dateien und Login-Fenster** sieht nur das Gerät, das sie gestartet hat (eigene Geräte-ID).
 - Der **Zugriffsschlüssel** im QR-Code gilt für alle. Wer ihn hat, kann die App benutzen, und seine Downloads laufen
-  über deinen Rechner und deine IP. Jemanden aussperren: `access_key` in `settings.json` leeren und neu starten,
+  über deinen Host und deine IP. Jemanden aussperren: `access_key` in `settings.json` leeren und neu starten,
   dann müssen alle Geräte neu scannen.
 
 ### 💾 Aufs Handy speichern
@@ -177,7 +185,7 @@ Beim ersten Start entstehen `settings.json` und `.browsers/` im Installationsord
 
 | Schlüssel | Standard | Bedeutung |
 |---|---|---|
-| `host` | `0.0.0.0` | `127.0.0.1` = nur dieser Rechner, ohne Handy |
+| `host` | `0.0.0.0` | `127.0.0.1` = nur der Host selbst, ohne Handy |
 | `address` | leer | feste Adresse für QR-Code und Zertifikat (z. B. `192.168.0.7` oder `meinpc.local`), leer = automatisch. Fragt auch der Installer |
 | `port` | `8765` | Port der App (HTTPS). Die Einrichtungsseite läuft auf `port − 1` |
 | `access_key` | zufällig | Zugriffsschlüssel, steckt im QR-Code. Neuer Wert = Geräte müssen neu scannen |
@@ -194,7 +202,7 @@ Nach Änderungen die App neu starten.
 | Problem | Lösung |
 |---|---|
 | Handy erreicht die Seite nicht | gleiches WLAN? Firewall: `sudo ufw allow 8764:8765/tcp` |
-| Browser warnt vor unsicherer Verbindung | Zertifikat noch nicht installiert: Einrichtungsseite `http://<rechner>:8764` öffnen |
+| Browser warnt vor unsicherer Verbindung | Zertifikat noch nicht installiert: Einrichtungsseite `http://<host-ip>:8764` öffnen |
 | „Login nötig“ / privates Profil | Cookies im Bereich „Konten“ eintragen bzw. erneuern |
 | Login-Fenster bleibt leer / startet nicht | `./install.sh` erneut ausführen und die Systembibliotheken nachinstallieren lassen |
 | Plötzlich geht nichts mehr | App neu starten, dann werden yt-dlp und gallery-dl sofort aktualisiert |
@@ -222,8 +230,8 @@ Es nutzt die freien Werkzeuge [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlice
 
 **Media-Leecher** is a small self-hosted web app: paste a link from Instagram, Facebook, X or
 [any site yt-dlp / gallery-dl supports](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md),
-and save the media to your phone or PC (video, or audio only). Whole profiles work too. HTTPS with a local CA. Runs on your own Linux machine,
-your phone connects via QR code on the same Wi‑Fi. The PC only passes data through; logins, logs and
+and save the media to your phone or PC (video, or audio only). Whole profiles work too. HTTPS with a local CA. Runs on your own device (PC, laptop, server, NAS; Linux, Windows, macOS, Docker),
+your phone connects via QR code on the same Wi‑Fi. The host only passes data through; logins, logs and
 files stay on the client.
 
 The app shows no ads of its own, but it doesn't block anything either: ads served by the platforms stay.
