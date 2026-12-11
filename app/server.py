@@ -378,16 +378,29 @@ def _box(lines: list[str], color: str, width: int, title: str = "") -> None:
 
 
 def _has_valid_tls(hostname: str, port: int = 443) -> bool:
-    """Hat die Adresse schon ein gueltiges, oeffentliches Zertifikat (z. B. von Pangolin, Traefik, Caddy)?"""
+    """Hat die Adresse schon ein gueltiges, oeffentliches Zertifikat (z. B. von Pangolin, Traefik, Caddy)?
+    Hoechstens ca. 5 Sekunden, auch wenn DNS haengt."""
     import ssl
+    import threading
 
-    try:
-        ctx = ssl.create_default_context()
-        with socket.create_connection((hostname, port), timeout=4) as sock:
-            with ctx.wrap_socket(sock, server_hostname=hostname):
-                return True
-    except Exception:
-        return False
+    result = [False]
+
+    def probe():
+        try:
+            ctx = ssl.create_default_context()
+            with socket.create_connection((hostname, port), timeout=4) as sock:
+                sock.settimeout(4)
+                with ctx.wrap_socket(sock, server_hostname=hostname):
+                    result[0] = True
+        except Exception:
+            pass
+
+    print(f"  Prüfe Zertifikat von {hostname} …", flush=True)
+    t = threading.Thread(target=probe, daemon=True)
+    t.start()
+    t.join(5)
+    print(f"  {hostname}: " + ("gültiges Zertifikat gefunden" if result[0] else "kein gültiges Zertifikat, Heimnetz-Modus"), flush=True)
+    return result[0]
 
 
 def detect_public_url() -> None:
