@@ -1,10 +1,12 @@
 name: Release bauen
 
-# Tag v* pushen  -> alle Varianten bauen und als GitHub-Release veroeffentlichen
+# Release auf GitHub veroeffentlichen (Releases -> Draft a new release -> Tag v1.2.3 -> Publish)
+#   -> alle Varianten bauen und an dieses Release haengen, Docker-Image veroeffentlichen
 # Push auf claude/** oder manuell -> nur bauen (Probelauf, nichts veroeffentlichen)
 on:
+  release:
+    types: [published]
   push:
-    tags: ["v*"]
     branches: ["claude/**"]
   workflow_dispatch:
 
@@ -180,6 +182,7 @@ jobs:
           sed -i 's/^          //' notes.md
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.ref_name }}
           name: Media-Leecher ${{ github.ref_name }}
           body_path: notes.md
           files: dist/*
