@@ -165,19 +165,26 @@ async function check(manual) {
 $("#check").onclick = () => check(true);
 $("#skip").onclick = (e) => { e.preventDefault(); location.href = appUrl(); };
 
-fetch("/info").then((r) => r.json()).then((i) => {
-  // Oeffentliche https-Adresse mit gueltigem Zertifikat (Reverse-Proxy): keine CA noetig, direkt in die App
-  // Nie auf sich selbst weiterleiten und hoechstens einmal pro Sitzung (Schutz vor Endlosschleifen)
+// /info hoechstens 4 s abwarten, sonst trotzdem weitermachen (Spinner darf nie haengen bleiben)
+(async () => {
+  let i = {};
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 4000);
+  try { i = await (await fetch("/info", { cache: "no-store", signal: ctl.signal })).json(); }
+  catch { $("#checkmsg").textContent = "Server-Infos nicht erreichbar. Läuft Media-Leecher noch? Seite neu laden."; }
+  finally { clearTimeout(t); }
   if (i.public_url && location.protocol === "https:" && location.origin !== new URL(i.public_url).origin && !sessionStorage.getItem("ml-pub-redirect")) {
     sessionStorage.setItem("ml-pub-redirect", "1");
     location.replace(i.public_url + "/" + (key ? `?key=${encodeURIComponent(key)}` : ""));
     return;
   }
-  port = i.https_port; $("#fp").textContent = i.fingerprint; $("#ver").textContent = "v" + i.version;
-  document.querySelectorAll(".cadate").forEach((e) => e.textContent = i.ca_created);
-  document.querySelectorAll(".cauntil").forEach((e) => e.textContent = i.ca_until);
+  if (i.https_port) port = i.https_port;
+  if (i.fingerprint) $("#fp").textContent = i.fingerprint;
+  if (i.version) $("#ver").textContent = "v" + i.version;
+  document.querySelectorAll(".cadate").forEach((e) => e.textContent = i.ca_created || "?");
+  document.querySelectorAll(".cauntil").forEach((e) => e.textContent = i.ca_until || "?");
   check(); timer = setInterval(check, 3000);
-});
+})();
 </script>
 </body>
 </html>
