@@ -46,6 +46,21 @@ jobs:
             org.opencontainers.image.title=Media-Leecher
             org.opencontainers.image.description=Link einfügen, Medien aufs Handy holen
             org.opencontainers.image.licenses=MIT
+      - name: Probestart (amd64)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: media-leecher:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Probestart pruefen
+        run: |
+          docker run -d --name ml --network host --shm-size=1g media-leecher:test
+          for i in $(seq 1 60); do curl -fs http://127.0.0.1:8764/ >/dev/null && break; sleep 2; done
+          docker logs ml
+          curl -fsS -o /dev/null -w "Einrichtungsseite: %{http_code}\n" http://127.0.0.1:8764/
+          curl -fsSk -o /dev/null -w "App (HTTPS): %{http_code}\n" https://127.0.0.1:8765/
       - name: Bauen (und bei Tag veroeffentlichen)
         uses: docker/build-push-action@v6
         with:
@@ -66,6 +81,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: packaging/appimage/build.sh
+      - name: Probestart
+        run: |
+          export APPIMAGE_EXTRACT_AND_RUN=1 ML_IN_TERM=1
+          chmod +x dist/*.AppImage
+          (dist/*.AppImage > appimage.log 2>&1 &)
+          for i in $(seq 1 60); do curl -fs http://127.0.0.1:8764/ >/dev/null && break; sleep 2; done
+          cat appimage.log
+          curl -fsS -o /dev/null -w "Einrichtungsseite: %{http_code}\n" http://127.0.0.1:8764/
+          curl -fsSk -o /dev/null -w "App (HTTPS): %{http_code}\n" https://127.0.0.1:8765/
       - uses: actions/upload-artifact@v4
         with:
           name: appimage
@@ -79,6 +103,22 @@ jobs:
       - name: Bauen
         shell: pwsh
         run: packaging/windows/build.ps1
+      - name: Probestart
+        shell: pwsh
+        run: |
+          $dir = "build\windows\Media-Leecher"
+          $env:PYTHONIOENCODING = "utf-8"; $env:PYTHONUTF8 = "1"; $env:MEDIA_LEECHER_DIST = "windows"
+          $env:PATH = "$((Resolve-Path $dir).Path)\ffmpeg;$env:PATH"
+          $p = Start-Process "$dir\python\python.exe" -ArgumentList "-m", "app.server" -WorkingDirectory $dir `
+                 -RedirectStandardOutput win.log -RedirectStandardError win.err -PassThru
+          $ok = $false
+          for ($i = 0; $i -lt 60 -and -not $ok; $i++) {
+            try { Invoke-WebRequest http://127.0.0.1:8764/ -UseBasicParsing -TimeoutSec 3 | Out-Null; $ok = $true } catch { Start-Sleep 2 }
+          }
+          Get-Content win.log, win.err -ErrorAction SilentlyContinue
+          if (-not $ok) { throw "App antwortet nicht auf Port 8764" }
+          Write-Host "Einrichtungsseite antwortet"
+          Stop-Process $p -Force
       - uses: actions/upload-artifact@v4
         with:
           name: windows
