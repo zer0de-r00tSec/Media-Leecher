@@ -2,12 +2,10 @@ name: Release bauen
 
 # Release auf GitHub veroeffentlichen (Releases -> Draft a new release -> Tag v1.2.3 -> Publish)
 #   -> alle Varianten bauen und an dieses Release haengen, Docker-Image veroeffentlichen
-# Push auf claude/** oder manuell -> nur bauen (Probelauf, nichts veroeffentlichen)
+# Manuell ohne Tag -> nur bauen (Probelauf, nichts veroeffentlichen). Schnelle Testversion: edge.yml
 on:
   release:
     types: [published]
-  push:
-    branches: ["claude/**"]
   workflow_dispatch:
     inputs:
       tag:
