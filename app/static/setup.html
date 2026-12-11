@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<title>Media-Leecher einrichten</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">▼</span><span class="name">Media-Leecher</span><span class="ver" id="ver"></span></div>
+  <p class="tagline">Einrichtung auf diesem Gerät</p>
+</header>
+<main>
+  <section class="card" id="status"><span class="spin"></span>Prüfe, ob dieses Gerät dem Zertifikat schon vertraut …</section>
+
+  <section id="ok" hidden>
+    <div class="card good">
+      <strong>✓ Alles bereit.</strong> Dieses Gerät vertraut dem Zertifikat, die Verbindung ist verschlüsselt.
+      <a class="btn primary" id="go" href="#">Weiter zu Media-Leecher</a>
+    </div>
+  </section>
+
+  <section id="steps" hidden>
+    <div class="card warnbox">
+      <strong>Einmal pro Gerät: Zertifikat installieren</strong>
+      <p>Media-Leecher verschlüsselt alles, was zwischen deinem Gerät und dem PC hin- und hergeht, auch deine Logins.
+        Dafür muss dein Gerät dem Zertifikat deines PCs einmal vertrauen. Dauert etwa 1 Minute. Bitte nicht überspringen.</p>
+    </div>
+
+    <div class="card step">
+      <div class="num">1</div>
+      <div>
+        <strong>Zertifikat herunterladen</strong>
+        <a class="btn primary" href="/ca.crt" download="media-leecher-ca.crt">Zertifikat laden</a>
+        <p class="hint" id="dlhint">Die Datei wird nur heruntergeladen, „Öffnen mit“ gibt es nicht. Installiert wird in Schritt 2.</p>
+        <p class="hint">Fingerabdruck: <code id="fp"></code><br>Muss mit dem im Terminal am PC übereinstimmen.
+          Erstellt am <span class="cadate"></span>, gültig bis <span class="cauntil"></span>.</p>
+      </div>
+    </div>
+
+    <div class="card step">
+      <div class="num">2</div>
+      <div>
+        <strong>Installieren</strong>
+        <div class="tabs small" id="ostabs">
+          <button data-os="android">Android</button><button data-os="ios">iPhone</button>
+          <button data-os="ff">PC Firefox</button><button data-os="chrome">PC Chrome</button>
+        </div>
+        <div class="os" data-os="android">
+          <ol>
+            <li>Android-<b>Einstellungen</b> öffnen, oben nach <b>„CA-Zertifikat“</b> suchen.<br>
+              <span class="hint">(meist: Sicherheit und Datenschutz → Weitere Sicherheitseinstellungen → Verschlüsselung und Anmeldedaten → Zertifikat installieren → CA-Zertifikat)</span></li>
+            <li>„Trotzdem installieren“ tippen und die Datei <code>media-leecher-ca.crt</code> aus „Downloads“ wählen.</li>
+          </ol>
+          <div class="ffnote" data-ff>
+            <strong>Zusätzlich für Firefox (Android):</strong>
+            <ol>
+              <li>Firefox → <b>Einstellungen</b> → ganz unten <b>Über Firefox</b>.</li>
+              <li><b>5× auf das Firefox-Logo</b> tippen („Debug-Menü aktiviert“), zurück.</li>
+              <li><b>Geheime Einstellungen</b> → <b>„Drittanbieter-CA-Zertifikate verwenden“</b> einschalten.</li>
+              <li>Firefox komplett schließen und neu öffnen.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="os" data-os="ios">
+          <ol>
+            <li>Oben „Zertifikat laden“ in <b>Safari</b> antippen → „Zulassen“. iOS meldet <i>„Profil geladen“</i>, das ist richtig so → Schließen.</li>
+            <li><b>Einstellungen</b> öffnen → ganz oben <b>„Profil geladen“</b> antippen.</li>
+            <li><b>Installieren</b> → Code eingeben → Hinweis „nicht verifiziert“ ist normal → noch zweimal <b>Installieren</b> → Fertig.</li>
+            <li><b>Wichtig, sonst meckert Safari weiter:</b> Einstellungen → <b>Allgemein</b> → <b>Info</b> → ganz nach unten scrollen →
+              <b>„Zertifikatsvertrauenseinstellungen“</b> → bei <b>„Media-Leecher lokale CA“</b> den Schalter einschalten → Fortfahren.</li>
+            <li>Zurück zu Safari, diese Seite prüft dann von selbst.</li>
+          </ol>
+          <p class="hint">Der Punkt steckt unter <b>Info</b>, nicht unter „VPN und Geräteverwaltung“. Erscheint die CA dort trotz
+            installiertem Profil nicht, ist das ein bekannter iOS-18-Fehler (vor allem nach Update von iOS 16).
+            Dann hilft meist: Profil entfernen, iPhone neu starten, neu installieren.</p>
+        </div>
+        <div class="os" data-os="ff">
+          <p class="hint">Gilt auch für Waterfox, LibreWolf, Floorp.</p>
+          <ol>
+            <li>Einstellungen → <b>Datenschutz &amp; Sicherheit</b> → ganz unten <b>Zertifikate anzeigen</b>.</li>
+            <li>Reiter <b>Zertifizierungsstellen</b> → <b>Importieren</b> → Datei wählen.</li>
+            <li>Haken bei <b>„Dieser CA vertrauen, um Websites zu identifizieren“</b> → OK.</li>
+          </ol>
+        </div>
+        <div class="os" data-os="chrome">
+          <p class="hint">Gilt auch für Chromium, Brave, Edge unter Linux.</p>
+          <ol>
+            <li>In die Adresszeile <code>chrome://certificate-manager</code> eingeben (ältere Versionen: <code>chrome://settings/certificates</code>).</li>
+            <li><b>Zertifizierungsstellen</b> bzw. „Lokale Zertifikate“ → <b>Importieren</b> → Datei wählen.</li>
+            <li>Haken bei <b>„Diesem Zertifikat zur Identifizierung von Websites vertrauen“</b> → OK.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="card step">
+      <div class="num">3</div>
+      <div>
+        <strong>Prüfen</strong>
+        <button class="btn primary" id="check">Jetzt prüfen</button>
+        <p class="hint" id="checkmsg">Die Seite prüft auch alle paar Sekunden von selbst.</p>
+      </div>
+    </div>
+
+    <details class="card help">
+      <summary>Schon ein älteres Media-Leecher-Zertifikat installiert?</summary>
+      <p>Das Zertifikat bleibt normalerweise für immer gleich, auch wenn sich die Adresse deines PCs ändert.
+        Es liegt am PC fest unter <code>~/.config/media-leecher/certs/</code>, auch Neu-Entpacken oder Updates ändern es nicht.
+        Vergleiche das Datum: Das aktuelle wurde am <b class="cadate"></b> erstellt (gültig bis <b class="cauntil"></b>).
+        Zeigt dein Gerät beim Profil ein anderes Ablaufdatum, ist es ein altes. Dann das alte entfernen und neu installieren:
+        iPhone: Einstellungen → Allgemein → VPN und Geräteverwaltung → „Media-Leecher lokale CA“ → Profil entfernen.
+        Android: Einstellungen → nach „Nutzeranmeldedaten“ suchen → Eintrag löschen.
+        Firefox/Chrome am PC: in der Zertifikatsverwaltung löschen.</p>
+    </details>
+    <details class="card help">
+      <summary>Ist das sicher?</summary>
+      <p>Das Zertifikat wurde beim ersten Start auf deinem PC erzeugt und gilt <b>nur für Adressen in deinem Heimnetz</b>
+        (192.168.x.x, 10.x.x.x, localhost …). Selbst wenn jemand es stehlen würde, könnte er damit keine echten Webseiten
+        wie instagram.com fälschen. Du kannst es jederzeit in den Geräte-Einstellungen wieder entfernen.</p>
+    </details>
+    <p class="hint center"><a href="#" id="skip">Ohne Zertifikat weiter (nicht empfohlen, Browser zeigt Warnungen)</a></p>
+  </section>
+</main>
+<footer>Media-Leecher · MIT · <a href="https://github.com/zer0de-r00tSec" target="_blank" rel="noreferrer">GitHub</a></footer>
+<script>
+const $ = (s) => document.querySelector(s);
+const key = new URLSearchParams(location.hash.slice(1)).get("key") || "";
+history.replaceState(null, "", "/");  // Schluessel aus der Adresszeile nehmen
+let port = 8765;
+const appUrl = () => `https://${location.hostname}:${port}/` + (key ? `?key=${encodeURIComponent(key)}` : "");
+
+const ua = navigator.userAgent;
+const os = /iPhone|iPad|iPod/.test(ua) ? "ios" : /Android/.test(ua) ? "android" : /Firefox|Waterfox|LibreWolf/.test(ua) ? "ff" : "chrome";
+const isFF = /Firefox|FxiOS/.test(ua);
+function showOs(o) {
+  document.querySelectorAll("#ostabs button").forEach((b) => b.classList.toggle("active", b.dataset.os === o));
+  document.querySelectorAll(".os").forEach((d) => d.hidden = d.dataset.os !== o);
+}
+document.querySelectorAll("#ostabs button").forEach((b) => b.onclick = () => showOs(b.dataset.os));
+showOs(os);
+if (!isFF) document.querySelectorAll("[data-ff]").forEach((e) => e.classList.add("dim"));
+
+async function trusted() {
+  try { await fetch(`https://${location.hostname}:${port}/api/ping?t=${Date.now()}`, { mode: "no-cors", cache: "no-store" }); return true; }
+  catch { return false; }
+}
+let timer;
+async function check(manual) {
+  const ok = await trusted();
+  $("#status").hidden = true;
+  $("#ok").hidden = !ok; $("#steps").hidden = ok;
+  if (ok) { clearInterval(timer); $("#go").href = appUrl(); setTimeout(() => location.href = appUrl(), 1500); }
+  else if (manual) $("#checkmsg").textContent = os === "ios"
+    ? "Noch nicht vertraut. Schritt 4 (Zertifikatsvertrauenseinstellungen) erledigt? Und passt das Datum unten zum installierten Profil?"
+    : "Noch nicht vertraut. Den Browser nach der Installation einmal ganz schließen und neu öffnen.";
+}
+$("#check").onclick = () => check(true);
+$("#skip").onclick = (e) => { e.preventDefault(); location.href = appUrl(); };
+
+fetch("/info").then((r) => r.json()).then((i) => {
+  port = i.https_port; $("#fp").textContent = i.fingerprint; $("#ver").textContent = "v" + i.version;
+  document.querySelectorAll(".cadate").forEach((e) => e.textContent = i.ca_created);
+  document.querySelectorAll(".cauntil").forEach((e) => e.textContent = i.ca_until);
+  check(); timer = setInterval(check, 3000);
+});
+</script>
+</body>
+</html>

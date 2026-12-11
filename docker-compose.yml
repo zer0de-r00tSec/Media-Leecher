@@ -1,0 +1,16 @@
+# docker compose up -d   ·   QR-Code: docker compose logs media-leecher
+services:
+  media-leecher:
+    image: ghcr.io/zer0de-r00tsec/media-leecher:latest
+    container_name: media-leecher
+    restart: unless-stopped
+    # host-Netz: QR-Code zeigt die echte Adresse des Rechners. Alternativ ports + ML_ADDRESS.
+    network_mode: host
+    # ports: ["8764:8764", "8765:8765"]
+    shm_size: "2gb"          # Arbeitsordner im RAM
+    environment:
+      ML_ADDRESS: ""         # z. B. 192.168.0.7, leer = automatisch
+    volumes:
+      - media-leecher:/data
+volumes:
+  media-leecher:

@@ -1,0 +1,29 @@
+#!/bin/sh
+# Media-Leecher AppImage: Programm liegt schreibgeschuetzt im AppImage, Einstellungen und
+# Login-Browser in ~/.local/share/media-leecher-appimage (bleiben bei neuer AppImage erhalten).
+HERE="$(dirname "$(readlink -f "$0")")"
+DATA="${XDG_DATA_HOME:-$HOME/.local/share}/media-leecher-appimage"
+PY="$(ls "$HERE"/opt/python3*/bin/python3.[0-9]* 2>/dev/null | grep -v config | head -n 1)"
+mkdir -p "$DATA"
+if [ "$(cat "$DATA/VERSION" 2>/dev/null)" != "$(cat "$HERE/opt/media-leecher/VERSION")" ]; then
+  cp -rf "$HERE/opt/media-leecher/." "$DATA/"
+fi
+unset PYTHONPATH PYTHONHOME
+export PYTHONNOUSERSITE=1 MEDIA_LEECHER_DIST=appimage
+export PATH="$HERE/usr/bin:$PATH"
+[ -z "$SSL_CERT_FILE" ] && [ -f /etc/ssl/certs/ca-certificates.crt ] && export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+cd "$DATA" || exit 1
+# Im Dateimanager per Doppelklick gestartet: eigenes Terminal oeffnen, damit QR-Code und Hinweise sichtbar sind
+if [ ! -t 1 ] && [ -z "$ML_IN_TERM" ]; then
+  for t in x-terminal-emulator gnome-terminal konsole xfce4-terminal mate-terminal xterm; do
+    if command -v "$t" >/dev/null 2>&1; then
+      export ML_IN_TERM=1
+      case "$t" in
+        gnome-terminal) exec "$t" -- "$0" "$@" ;;
+        *) exec "$t" -e "$0" "$@" ;;
+      esac
+    fi
+  done
+fi
+command -v ffmpeg >/dev/null 2>&1 || echo "Hinweis: ffmpeg fehlt. Fuer manche Videos und „Nur Ton“ noetig: sudo apt install ffmpeg"
+exec "$PY" -m app.server "$@"

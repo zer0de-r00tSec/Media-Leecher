@@ -1,0 +1,18 @@
+# Lokale Einstellungen und Zugangsdaten nie committen
+settings.json
+konten/
+certs/
+.browsers/
+cookies.txt
+*.cookies
+*.sqlite3
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Sonstiges
+*.log
+*.zip
+.DS_Store

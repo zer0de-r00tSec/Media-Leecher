@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Media-Leecher</Name>
+  <Repository>ghcr.io/zer0de-r00tsec/media-leecher:latest</Repository>
+  <Registry>https://github.com/zer0de-r00tSec/Media-Leecher/pkgs/container/media-leecher</Registry>
+  <Network>host</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/zer0de-r00tSec/Media-Leecher/issues</Support>
+  <Project>https://github.com/zer0de-r00tSec/Media-Leecher</Project>
+  <Overview>Link einfügen, Medien aufs Handy holen: Bilder, Videos, Reels und ganze Profile von Instagram, TikTok, Facebook, X, YouTube und vielen anderen Seiten. Der Server ist nur Durchreiche, Logins und Dateien bleiben auf dem Gerät. QR-Code und Adressen stehen im Log des Containers. Nur eigene oder frei verfügbare Inhalte laden.</Overview>
+  <Category>Downloaders: MediaApp:Video MediaApp:Photos</Category>
+  <WebUI>http://[IP]:8764/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/zer0de-r00tSec/Media-Leecher/main/packaging/unraid/media-leecher.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/zer0de-r00tSec/Media-Leecher/main/app/static/icon-512.png</Icon>
+  <ExtraParams>--shm-size=2g</ExtraParams>
+  <PostArgs/>
+  <Requires>Nach dem Start ins Log schauen: dort stehen QR-Code und Zugangslink. Beim ersten Öffnen pro Gerät führt die Seite durch die Installation des Zertifikats.</Requires>
+  <Config Name="Daten" Target="/data" Default="/mnt/user/appdata/media-leecher" Mode="rw" Description="Einstellungen und Zertifikat (bleiben bei Updates erhalten)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/media-leecher</Config>
+  <Config Name="Feste Adresse" Target="ML_ADDRESS" Default="" Mode="" Description="IP des Unraid-Servers (z. B. 192.168.0.7) für QR-Code und Zertifikat. Leer = automatisch." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Port (HTTPS)" Target="ML_PORT" Default="8765" Mode="" Description="Port der App. Die Einrichtungsseite läuft auf Port minus 1 (8764)." Type="Variable" Display="advanced" Required="false" Mask="false">8765</Config>
+  <Config Name="Zugriffsschlüssel" Target="ML_ACCESS_KEY" Default="" Mode="" Description="Leer = wird beim ersten Start erzeugt. Neuer Wert = alle Geräte müssen neu scannen." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+</Container>

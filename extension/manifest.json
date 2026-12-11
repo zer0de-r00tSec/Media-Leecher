@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Media-Leecher Login-Brücke",
+  "short_name": "ML-Login",
+  "version": "1.0.0",
+  "description": "Einmal-Export: gibt auf Knopfdruck die Logins von Instagram, X & Co. aus DIESEM Browser an die offene Media-Leecher-Seite. Kein Hintergrund, keine Dauerrechte, entfernt sich auf Wunsch selbst.",
+  "homepage_url": "https://github.com/zer0de-r00tSec/Media-Leecher",
+  "permissions": [
+    "cookies",
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Logins an Media-Leecher geben",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "login-bruecke@media-leecher",
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "120.0"
+    }
+  },
+  "optional_host_permissions": [
+    "*://*.instagram.com/*",
+    "*://*.facebook.com/*",
+    "*://*.x.com/*",
+    "*://*.twitter.com/*",
+    "*://*.tiktok.com/*",
+    "*://*.youtube.com/*",
+    "*://*.reddit.com/*",
+    "*://*.threads.net/*",
+    "*://*.threads.com/*",
+    "*://*.pinterest.com/*",
+    "*://*.pinterest.de/*",
+    "*://*.vimeo.com/*"
+  ]
+}

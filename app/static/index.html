@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<meta name="application-name" content="Media-Leecher">
+<title>Media-Leecher</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">▼</span><span class="name">Media-Leecher</span><span class="ver" id="ver"></span></div>
+  <div id="certbar" class="bar warn" hidden>
+    <span>🔒 Dieses Gerät vertraut dem Zertifikat noch nicht. Verbindung nicht voll geschützt, „In Fotos sichern“ und App-Installation gehen nicht.</span>
+    <a class="btn" id="certlink" href="#">Jetzt einrichten</a>
+  </div>
+  <div id="updbar" class="bar info" hidden>
+    <span id="updtext"></span>
+    <details><summary>So aktualisierst du</summary><p id="updhow"></p></details>
+  </div>
+  <nav id="tabs">
+    <button class="tab active" data-tab="single">Laden</button>
+    <button class="tab" data-tab="profile" id="profiletab" hidden>Profil</button>
+    <button class="tab" data-tab="accounts">Konten</button>
+    <button class="tab" data-tab="faqpanel">FAQ</button>
+  </nav>
+</header>
+
+<main>
+  <section id="keybox" class="card" hidden>
+    <p>Zugriffsschlüssel fehlt. Scanne den QR-Code im Terminal am PC oder gib den Schlüssel ein (steht in <code>settings.json</code>).</p>
+    <form id="keyform" class="row">
+      <input id="keyinput" placeholder="Schlüssel" autocomplete="off">
+      <button>OK</button>
+    </form>
+  </section>
+
+  <section id="single" class="panel">
+    <form id="form" class="card">
+      <label for="url">Link zu Beitrag, Reel, Video oder Bild</label>
+      <div class="row">
+        <input id="url" type="url" inputmode="url" placeholder="Link einfügen …" autocomplete="off" required>
+        <button type="button" id="paste" class="icon" title="Aus Zwischenablage einfügen" hidden>📋</button>
+      </div>
+      <div id="detect" class="detect"></div>
+      <button id="go" class="primary">Vorschau</button>
+      <p id="msg" class="msg"></p>
+    </form>
+
+    <article id="preview" class="card preview" hidden>
+      <div class="pvimg"><img id="pvthumb" alt=""><span id="pvph">Keine Vorschau</span><span id="pvbadge" class="pvbadge"></span></div>
+      <div class="pvbody">
+        <div class="pvmeta"><span class="badge" id="pvservice"></span><span id="pvauthor"></span></div>
+        <p id="pvtitle" class="pvtitle"></p>
+        <div id="pvmode" class="seg" hidden>
+          <label><input type="radio" name="mode" value="av" checked><span>🎬 Bild + Ton</span></label>
+          <label><input type="radio" name="mode" value="audio"><span>🎵 Nur Ton (MP3)</span></label>
+        </div>
+        <div class="row">
+          <button type="button" id="pvload" class="primary">Laden</button>
+          <button type="button" id="pvcancel">Abbrechen</button>
+        </div>
+      </div>
+    </article>
+
+    <details class="card share" id="sharehelp">
+      <summary>📤 <b>Links direkt aus Instagram &amp; Co. hierher teilen</b><button type="button" class="x" id="sharehide" title="Ausblenden">✕</button></summary>
+      <p class="hint">Einmal einrichten, dann reicht „Teilen → Media-Leecher“. Diese Karte verschwindet, sobald du es genutzt hast.</p>
+      <div class="os" data-os="ios">
+        <div id="iosquick" hidden>
+          <ol>
+            <li><button type="button" class="mini" id="sharecopy2">Adresse kopieren</button> <code class="copy shareurl2"></code></li>
+            <li><a class="btn primary" id="iosshortcut" href="#" target="_blank" rel="noreferrer">Kurzbefehl hinzufügen</a></li>
+            <li>Bei der Frage nach der Adresse einsetzen → <b>Hinzufügen</b>. Fertig.</li>
+          </ol>
+          <p class="hint">Ändert sich die Adresse deines Rechners: Kurzbefehl bearbeiten, erste Aktion „Text“ anpassen.</p>
+        </div>
+        <div id="iosbuild">
+        <p>Am iPhone über einen Kurzbefehl mit nur <b>einer</b> Aktion (einmalig, ca. 1 Minute):</p>
+        <ol>
+          <li><button type="button" class="mini" id="sharecopy">Adresse kopieren</button> <code class="copy" id="shareurl"></code></li>
+          <li>App <b>Kurzbefehle</b> → <b>+</b> → Aktion <b>„URLs öffnen“</b> suchen und antippen.</li>
+          <li>Ins Feld „URL“ tippen → <b>Einsetzen</b> → direkt dahinter über der Tastatur <b>„Kurzbefehleingabe“</b> wählen.</li>
+          <li>Oben auf den Namen → <b>„Media-Leecher“</b>. Unten auf <b>ⓘ</b> → <b>„Im Share-Sheet anzeigen“</b> an → Fertig.</li>
+        </ol>
+        <p class="hint">Dann in Instagram, X &amp; Co.: Teilen → <b>Media-Leecher</b>, die Vorschau öffnet sich in Safari.
+          Logins hinterlegst du darum in Safari, nicht in einer Startbildschirm-App, weil iOS deren Speicher getrennt hält.</p>
+        <p class="hint">Warum kein Ein-Klick-Import? iOS installiert Kurzbefehle nur aus der iCloud (von einem iPhone geteilt), Dateien
+          aus dem Netz lehnt es ab.</p>
+        </div>
+      </div>
+      <div class="os" data-os="android">
+        <button type="button" class="primary wide" id="pwainstall" hidden>📲 Jetzt installieren</button>
+        <p>Ein Tipp auf „Jetzt installieren“, einmal bestätigen, fertig. Danach steht <b>Media-Leecher</b> direkt im Teilen-Menü
+          von Instagram, X &amp; Co.</p>
+        <p class="hint" id="pwamanual">Kein Knopf zu sehen? Dann in Chrome Menü ⋮ → <b>„App installieren“</b>.</p>
+        <p class="hint">Voraussetzung: Das Zertifikat ist installiert (sonst bietet Chrome die Installation nicht an).
+          Firefox für Android kann leider nicht als Teilen-Ziel dienen.</p>
+      </div>
+      <div class="os" data-os="desktop">
+        <p>Am PC einfach den Link kopieren und einfügen. Am Handy geht „Teilen an Media-Leecher“: Android über „App installieren“, iPhone über einen Kurzbefehl.</p>
+      </div>
+    </details>
+    <p class="hint" id="where"></p>
+    <div class="row split" id="bulk" hidden><button type="button" id="saveall">Alle speichern</button><button type="button" id="clearall">Alle entfernen</button></div>
+    <div id="jobs"></div>
+  </section>
+
+  <section id="profile" class="panel" hidden></section>
+
+  <section id="faqpanel" class="panel" hidden><article class="card faq" id="faqbody">Lade …</article></section>
+
+  <section id="accounts" class="panel" hidden>
+    <p class="hint">Logins liegen nur hier in diesem Browser und gehen bei jedem Download verschlüsselt an den Host.
+      Dort verweilen sie nur im RAM, solange der Download läuft. Abgelaufene Logins werden automatisch entfernt.</p>
+    <div id="acclist"></div>
+    <details class="card help" id="exthelp">
+      <summary>🧩 Logins aus diesem Browser übernehmen (Einmal-Export)</summary>
+      <p class="hint">Schon in diesem Browser bei Instagram &amp; Co. eingeloggt? Die Mini-Erweiterung „Login-Brücke“ liest die Logins
+        <b>einmal</b> auf Knopfdruck und gibt sie an diese Seite. Kein Hintergrundprozess, keine Dauerrechte: Die Lese-Erlaubnis wird
+        nur für den einen Klick erteilt und gleich wieder entzogen. Danach entfernst du sie mit einem Tipp.
+        Nichts verlässt dieses Gerät, der Rechner mit dem Server wird nie ausgelesen.</p>
+      <a class="btn" href="/extension.zip" download="media-leecher-login-bruecke.zip">1. Login-Brücke herunterladen</a>
+      <div class="os" data-os="ff">
+        <p><b>2. Firefox, Waterfox, LibreWolf (PC):</b> ZIP entpacken → <code>about:debugging#/runtime/this-firefox</code> →
+          „Temporäres Add-on laden“ → <code>manifest.json</code> wählen. Temporär heißt: Beim nächsten Browser-Neustart ist sie von selbst weg.</p>
+      </div>
+      <div class="os" data-os="chrome">
+        <p><b>2. Chrome, Brave, Edge (PC):</b> ZIP entpacken → <code>chrome://extensions</code> → „Entwicklermodus“ an →
+          „Entpackte Erweiterung laden“ → Ordner wählen.</p>
+      </div>
+      <p><b>3.</b> Hier auf dieser Seite das Puzzle-Symbol 🧩 → „Media-Leecher Login-Brücke“ → „Erlauben“ → Dienste ankreuzen → „Übergeben“.</p>
+      <p><b>4.</b> Im selben Fenster „Erweiterung jetzt entfernen“ tippen. Oder später: Firefox <code>about:addons</code>,
+        Chrome <code>chrome://extensions</code> → Entfernen.</p>
+      <p class="hint">Firefox für Android braucht eine von Mozilla signierte Fassung (siehe FAQ). iPhone/iPad und Chrome auf Android
+        können keine Erweiterungen, dort das Login-Fenster nutzen.</p>
+    </details>
+    <div class="card">
+      <strong>Alles auf einmal</strong>
+      <p class="hint">Eine cookies.txt mit mehreren Diensten übernimmt alle erkannten Logins. Die Datei wird nur im Browser gelesen.</p>
+      <label class="btn filebtn">cookies.txt wählen<input type="file" id="cookiefile" accept=".txt,text/plain" hidden></label>
+      <p class="msg" id="uploadmsg"></p>
+    </div>
+    <div class="card">
+      <strong>Dieses Gerät</strong>
+      <div class="stack">
+        <button type="button" id="rewizard">🧭 Einrichtungsassistent starten</button>
+        <button type="button" id="shareshow">📤 Teilen einrichten</button>
+        <button type="button" id="clearhist">🗑 Verlauf löschen</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="fver">Media-Leecher</span> · MIT · <a href="https://github.com/zer0de-r00tSec" target="_blank" rel="noreferrer">GitHub</a>
+  · <a href="#" id="fwizard">Einrichtungsassistent</a>
+</footer>
+
+<!-- Login-Dialog -->
+<dialog id="logindlg" class="logindlg">
+  <div class="dlg">
+    <div class="dlghead"><h2 id="lgtitle">Login</h2><button type="button" class="x" id="lgx" title="Schließen">✕</button></div>
+    <div class="rl">
+      <form id="rlform" class="rlform" autocomplete="on" hidden>
+        <div id="rlfields"></div>
+        <button class="primary wide" id="rlsubmit">Weiter</button>
+        <p class="hint">Passwort-Manager funktionieren hier. Am iPhone: über der Tastatur auf 🔑 „Passwörter“ tippen und den Eintrag suchen.</p>
+      </form>
+      <p id="rlstate" class="rlstate" hidden></p>
+      <div class="rlbar"><span class="lock">🔒</span><span id="rlurl" class="rlurl"></span>
+        <button type="button" id="rltoggle" class="mini">Seite anzeigen</button>
+        <button type="button" id="rlback" title="Zurück">←</button><button type="button" id="rlreload" title="Neu laden">⟳</button></div>
+      <div class="rlscreen" id="rlscreen" hidden><img id="rlimg" alt="" draggable="false"><div id="rlstatus" class="rlstatus" hidden><span class="spin"></span><span id="rlstatustext"></span></div></div>
+      <div class="row rlkeys" id="rlkeys" hidden>
+        <input id="rlkbd" placeholder="Freitext senden" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+        <button type="button" id="rlbs" title="Löschen">⌫</button><button type="button" id="rlenter" title="Enter">↵</button>
+      </div>
+      <p class="hint">Die echte Login-Seite läuft unsichtbar in einem Wegwerf-Browser im RAM deines Hosts, Cookie-Banner werden mit
+        „nur notwendige“ beantwortet. Du füllst nur die Felder oben aus. Muss etwas angetippt werden, erscheint die Seite von selbst.
+        Für den 2FA-Code darfst du kurz die App wechseln. Sobald du eingeloggt bist, schließt sich das Fenster.</p>
+    </div>
+    <details class="card inner" id="lgother">
+      <summary>Andere Wege (cookies.txt, Werte von Hand)</summary>
+      <p class="hint">Mit der Erweiterung „cookies.txt“ im Browser exportieren
+        (<a href="https://addons.mozilla.org/de/firefox/addon/cookies-txt/" target="_blank" rel="noreferrer">Firefox, auch Android</a> ·
+        <a href="https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc" target="_blank" rel="noreferrer">Chrome</a>)
+        und hier wählen. Die Datei wird nur auf diesem Gerät gelesen.</p>
+      <label class="btn filebtn">cookies.txt wählen<input type="file" id="lgfile" accept=".txt,text/plain" hidden></label>
+      <div id="lgfields"></div>
+    </details>
+    <p class="msg" id="lgmsg"></p>
+    <div class="row"><button type="button" id="lgclose">Später</button></div>
+  </div>
+</dialog>
+
+<!-- Einrichtungsassistent -->
+<dialog id="wizard">
+  <div class="dlg">
+    <p class="wztitle">🧭 Einrichtungsassistent</p>
+    <div class="wzstep" data-step="1">
+      <div class="brand big"><span class="logo">▼</span><span class="name">Media-Leecher</span></div>
+      <p>Willkommen! Füge Links von Instagram, TikTok, YouTube &amp; Co. ein, sieh dir die Vorschau an und speichere Bilder, Videos oder nur den Ton direkt auf dein Gerät.</p>
+      <ul class="facts">
+        <li>🔒 Logins, Verlauf und Protokolle bleiben auf diesem Gerät.</li>
+        <li>🧹 Daten verweilen auf dem Host nur im RAM, Aufenthalt max. 30 Min.</li>
+        <li>🚫 Keine Werbung, kein Tracking.</li>
+      </ul>
+      <p id="wzcert" class="bar warn" hidden>Zuerst das Zertifikat einrichten, sonst ist die Verbindung nicht voll geschützt. <a href="#" id="wzcertlink">Jetzt einrichten</a></p>
+    </div>
+    <div class="wzstep" data-step="2" hidden>
+      <h2>Welche Dienste nutzt du?</h2>
+      <p class="hint">Andere Links funktionieren trotzdem. Das hier sortiert nur die Konten-Seite.</p>
+      <div id="wzservices" class="chips"></div>
+    </div>
+    <div class="wzstep" data-step="3" hidden>
+      <h2>Einloggen (optional)</h2>
+      <p class="hint">Manche Dienste zeigen Inhalte nur mit Login. „Login“ öffnet die echte Login-Seite direkt hier, auch mit 2-Faktor. Geht auch später unter „Konten“.</p>
+      <div id="wzlogins"></div>
+    </div>
+    <div class="wzstep" data-step="4" hidden>
+      <h2>Fertig 🎉</h2>
+      <p>Link einfügen, Vorschau ansehen, laden. Bei Clips kannst du „Nur Ton“ wählen.</p>
+      <p class="hint">Tipp: Links direkt aus Instagram &amp; Co. über „Teilen“ schicken, die Anleitung steht auf der Startseite.
+        Diesen Einrichtungsassistenten findest du jederzeit wieder unter „Konten“ und unten im Footer. Fragen? Oben im Tab „FAQ“.</p>
+    </div>
+    <div class="row wznav">
+      <button type="button" id="wzskip">Überspringen</button>
+      <button type="button" id="wznext" class="primary">Weiter</button>
+    </div>
+  </div>
+</dialog>
+
+<template id="jobtpl">
+  <article class="card job">
+    <div class="jobhead"><span class="badge"></span><a class="src" target="_blank" rel="noreferrer"></a><button type="button" class="x" title="Entfernen">✕</button></div>
+    <div class="state"></div>
+    <div class="files"></div>
+    <details class="dbg" hidden><summary>Protokoll (Debug)</summary><pre class="log"></pre></details>
+  </article>
+</template>
+
+<div id="toast" class="toast" hidden></div>
+<script src="/static/md.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
